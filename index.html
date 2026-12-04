@@ -10,10 +10,10 @@
 <style>
 :root{--ink:#141b36;--navy:#1b2856;--navy2:#2b3d82;--amber:#f4ab3c;--amber-soft:#fff3dd;--teal:#0d8a85;--teal-soft:#e0f3f1;--red:#c23f28;--red-soft:#fde8e2;--bg:#f4f2ed;--card:#fff;--line:#e7e3da;--mute:#5a6383;--fs:1;--sh:0 1px 2px rgba(20,27,54,.06),0 8px 24px rgba(20,27,54,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg)}
+html,body{background-color:var(--bg)}body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231b2856%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.07%22%3E%3Cg%20transform%3D%22rotate%28-35%2030%2030%29%22%3E%3Crect%20x%3D%2212%22%20y%3D%2222%22%20width%3D%2236%22%20height%3D%2216%22%20rx%3D%228%22/%3E%3Cpath%20d%3D%22M30%2022v16%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28100%2018%29%22%3E%3Cpath%20d%3D%22M18%2014a9%209%200%200%200-18%200c0%2010-4%2013-4%2013h26s-4-3-4-13M12%2033a3%203%200%200%201-6%200%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2820%20100%29%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2214%22/%3E%3Cpath%20d%3D%22M16%208v8l6%204%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28104%2098%29%22%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%2230%22%20height%3D%2234%22%20rx%3D%225%22/%3E%3Cpath%20d%3D%22M6%206V2h18v4M15%2016v14M8%2023h14%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2830%2080%2080%29%22%3E%3Crect%20x%3D%2266%22%20y%3D%2272%22%20width%3D%2228%22%20height%3D%2212%22%20rx%3D%226%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:160px 160px;background-attachment:fixed}body.contrast{background-image:none}
 body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:calc(16px * var(--fs));-webkit-font-smoothing:antialiased}
 body.big{--fs:1.2}
-body.contrast{--bg:#000;--card:#111;--ink:#fff;--line:#555;--mute:#ddd;--teal-soft:#062f2d;--amber-soft:#3a2a07;--red-soft:#3a120a}
+body.contrast{--bg:#0f1733;--card:#18224a;--ink:#fff;--line:#3a4677;--mute:#ddd;--teal-soft:#062f2d;--amber-soft:#3a2a07;--red-soft:#3a120a}
 button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:calc(16px * var(--fs));color:var(--ink)}
 .wrap{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -89,7 +89,8 @@ label.f{display:block;font-weight:600;margin-bottom:4px;font-size:calc(14px * va
 .alert.a{background:var(--amber-soft);color:#7a4f05;border:2px solid var(--amber)}
 .alert.g{background:var(--teal-soft);color:#0b5e5a;border:2px solid var(--teal)}
 #reader{width:100%;border-radius:18px;overflow:hidden;background:#000;min-height:240px}
-.overlay{position:fixed;inset:0;z-index:50;background:var(--amber);color:#1d2b5c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;animation:fadein .3s}
+.overlay h1{color:#e3b448}.overlay .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}.overlay .btn.huge:not(.teal){background:#e3b448;color:#141b36}header .hbtn{min-width:40px;height:40px;padding:0 8px}header{gap:6px}.overlay .bell{background:rgba(227,180,72,.15);border-radius:50%;padding:18px;display:inline-grid}.overlay .bell svg{stroke:#e3b448}.overlay .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.overlay{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#2b3d82 0%,#141e45 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;animation:fadein .3s}
 .overlay .bell{font-size:72px;animation:ring 1s ease-in-out infinite}
 @keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
 @keyframes fadein{from{opacity:0}}
@@ -107,6 +108,12 @@ label.f{display:block;font-weight:600;margin-bottom:4px;font-size:calc(14px * va
 .hide{display:none!important}
 .demo{font-size:calc(12px * var(--fs));background:#e9ecf6;color:var(--navy2);border-radius:10px;padding:6px 10px;text-align:center}
 body.contrast .demo{background:#222;color:#ddd}
+.pbar{background:linear-gradient(150deg,#1b2856,#2b3d82);color:#fff;border-radius:22px;padding:16px 18px;box-shadow:var(--sh);border:1px solid rgba(227,180,72,.3)}
+.pb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.pb-time{font-size:calc(30px * var(--fs));font-weight:700;color:#e3b448;line-height:1.1}.pb-date{font-size:calc(13px * var(--fs));color:#c9cfe6;margin-top:2px}
+.pb-av{width:54px;height:54px;border-radius:50%;background:rgba(227,180,72,.18);display:grid;place-items:center;font-size:30px;flex:none}
+.pb-name{font-size:calc(22px * var(--fs));font-weight:700;margin-top:10px}.pb-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pb-tags span{background:rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;font-size:calc(13px * var(--fs))}.pb-tags b{color:#e3b448}.pb-tags .al{background:rgba(194,63,40,.35)}
+.hbtn.back{background:rgba(227,180,72,.2)}html[dir=ltr] .bk{transform:rotate(180deg);transform-origin:12px 12px}
+html[dir=ltr] .role,html[dir=ltr] body{text-align:left}html[dir=ltr] .role{text-align:center}
 .foot{text-align:center;font-size:12px;color:var(--mute);padding:12px}
 </style>
 </head>
@@ -144,7 +151,7 @@ const RULES = [
 const ALLERGY = {penicillin:'البنسلين'};
 
 /* ===== الحالة ===== */
-const DEF = {role:null, patient:{name:'', allergies:[], phone:''}, meds:[], taken:{}, settings:{voice:true}};
+const DEF = {role:null, patient:{name:'', allergies:[], phone:'', gender:'m', age:'', blood:''}, meds:[], taken:{}, settings:{voice:true}};
 let S = load() || JSON.parse(JSON.stringify(DEF));
 let view = S.role ? (S.role==='care'?'care':'user') : 'welcome';
 let scanner = null, lastAlertKey = null, snooze = {};
@@ -168,6 +175,7 @@ const ICON = {
  bulb:'<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
  bell:'<svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#1b2856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
  camera:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+ back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bk" d="M9 5l7 7-7 7"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
  eye:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d2b5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="8" width="13" height="8" rx="4"/><path d="M8 8v8"/><path d="M17.6 9.6a3.4 3.4 0 0 1 0 4.8"/><path d="M20.2 7a7 7 0 0 1 0 10"/></svg>',
  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>',
@@ -184,27 +192,50 @@ const PHR=[['أهلاً، أنا بصيرة، مساعدك للأدوية','hell
 function voiceParts(t){
   let parts=[{t}];
   const pats=PHR.concat(DRUGS.map(d=>[d.trade.split(' ')[0],d.id]));
-  for(const [s,k] of pats){ const np=[]; for(const p of parts){ if(p.k||p.t.indexOf(s)<0){np.push(p);continue;} const segs=p.t.split(s); segs.forEach((x,i)=>{ np.push({t:x}); if(i<segs.length-1) np.push({k}); }); } parts=np; }
+  for(const [s,k] of pats){ const np=[]; for(const p of parts){ if(p.k||p.t.indexOf(s)<0){np.push(p);continue;} const segs=p.t.split(s); const isDrug=k.length===3; segs.forEach((x,i)=>{ if(isDrug&&i>0) x=x.replace(/^\s*\d+/,''); np.push({t:x}); if(i<segs.length-1) np.push({k}); }); } parts=np; }
   return parts.map(p=>p.k?p:{t:p.t.replace(/^[\s،.,!:]+/,'')}).filter(p=>p.k||/[\u0600-\u06FF0-9a-z]/i.test(p.t));
 }
 let sq=0, curAud=null;
 function tts(t,done){
   try{ if(!('speechSynthesis' in window)||!t.trim()) return done();
-    const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.rate=.9; const v=pickVoice(); if(v) u.voice=v;
+    const u=new SpeechSynthesisUtterance(t); const en=isEN(); u.lang=en?'en-US':'ar-SA'; u.rate=.9; const v=en?pickVoiceEn():pickVoice(); if(v) u.voice=v;
     let fired=false; const f=()=>{ if(!fired){ fired=true; done(); } }; u.onend=f; u.onerror=f;
     speechSynthesis.speak(u); try{speechSynthesis.resume()}catch(e){} setTimeout(f, 1500+t.length*110);
   }catch(e){ done(); }
 }
+function pickVoiceEn(){ try{ const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)); return vs.find(v=>/google|natural|neural|online|samantha/i.test(v.name))||vs[0]||null; }catch(e){ return null; } }
 function speak(t, force){
   if(!S.settings.voice && !force) return;
   const id=++sq; try{ speechSynthesis.cancel(); }catch(e){} if(curAud){ try{curAud.pause()}catch(e){} curAud=null; }
-  const parts=voiceParts(String(t)); let i=0;
+  t=String(t); const en=isEN(); if(en) t=T(t); else t=femify(t);
+  const parts=en?[{t}]:voiceParts(t); let i=0;
   const next=()=>{ if(id!==sq||i>=parts.length) return; const p=parts[i++];
     if(p.k&&VOICE[p.k]){ const a=new Audio(VOICE[p.k]); curAud=a; a.onended=next; a.onerror=next; const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{ if(curAud===a) next(); }); }
     else tts(p.t||'',next); };
   setTimeout(next,60);
 }
 try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }catch(e){}
+
+
+/* ===== اللغة (عربي/English) + صيغة الأنثى ===== */
+const I18N={"جلوكوفاج": "Glucophage", "أماريل": "Amaryl", "كونكور": "Concor", "نورفاسك": "Norvasc", "ليبيتور": "Lipitor", "أسبوسيد": "Aspocid", "ماريفان": "Marevan", "لازكس": "Lasix", "نيكسيوم": "Nexium", "بنادول": "Panadol", "بروفين": "Brufen", "أوجمنتين": "Augmentin", "لتنظيم السكر": "For blood sugar", "للضغط والقلب": "For blood pressure & heart", "للضغط": "For blood pressure", "للكوليسترول": "For cholesterol", "لحماية القلب وسيولة الدم": "Heart protection & blood thinning", "لسيولة الدم": "Blood thinner", "مدر للبول": "Diuretic", "للمعدة والحموضة": "For stomach & acidity", "للألم والحرارة": "For pain & fever", "للألم والالتهاب": "For pain & inflammation", "مضاد حيوي": "Antibiotic", "خذه مع الأكل عشان ما يتعب معدتك.": "Take it with food so it does not upset your stomach.", "خذه مع الفطور، وانتبه من الدوخة والعرق، هذي علامات هبوط السكر.": "Take it with breakfast. Watch for dizziness and sweating: signs of low blood sugar.", "لا توقفه فجأة بدون الطبيب.": "Do not stop it suddenly without your doctor.", "ممكن يسبب تورم بسيط في القدمين، قل للطبيب إذا زاد.": "It may cause mild ankle swelling. Tell your doctor if it gets worse.", "غالباً يؤخذ بالليل.": "Usually taken at night.", "خذه بعد الأكل.": "Take it after food.", "التزم بالتحليل الدوري للسيولة.": "Keep up your regular INR blood tests.", "خذه الصبح عشان ما تقوم كثير بالليل.": "Take it in the morning so you do not wake up at night.", "خذه قبل الفطور بنص ساعة.": "Take it 30 minutes before breakfast.", "لا تزيد عن الجرعة المكتوبة في اليوم.": "Do not exceed the daily dose on the label.", "كمّل الكورس كامل حتى لو تحسنت.": "Finish the whole course even if you feel better.", "بروفين مع ماريفان يزيد خطر النزيف.": "Brufen with Marevan raises the risk of bleeding.", "بروفين مع الأسبرين يزيد خطر نزيف المعدة.": "Brufen with aspirin raises the risk of stomach bleeding.", "الأسبرين مع ماريفان يزيد السيولة، لازم يكون بمتابعة الطبيب.": "Aspirin with Marevan thins the blood more; it needs doctor follow-up.", "بروفين ممكن يضعف مفعول المدر ويتعب الكلى.": "Brufen may weaken the diuretic and strain the kidneys.", "بروفين ممكن يرفع الضغط شوي ويقلل مفعول دواء الضغط.": "Brufen may raise blood pressure a little and weaken the BP medicine.", "عندك حساسية من البنسلين، وهذا الدواء منها.": "You are allergic to penicillin, and this medicine contains it.", "حبة وحدة": "One tablet", "حبتين": "Two tablets", "نص حبة": "Half a tablet", "ملعقة": "One spoon", "صباحاً": "AM", "ظهراً": "PM", "مساءً": "PM", "صباح الخير": "Good morning", "مساء الخير": "Good evening", "مرة يومياً": "Once daily", "مرتين يومياً": "Twice daily", "3 مرات يومياً": "3 times daily", "+ إضافة دواء": "+ Add medicine", "أ+": "A+", "أخذته الحين ✓": "Taken now ✓", "أخذته ✓": "Taken ✓", "أخذته": "Taken", "أدويتي اليوم": "My medicines today", "أدويتي": "My meds", "أنا المرافق": "I am the caregiver", "أنا المستخدم": "I am the user", "إضافة دواء": "Add medicine", "ابن أو ابنة أو ممرض: أدخل الأدوية والمواعيد": "Son, daughter or nurse: enter medicines and times", "اتصل بالمرافق": "Call caregiver", "اسم الدواء أو المادة أو الاستخدام": "Medicine name, ingredient or use", "اسم كبير السن (يناديه التطبيق به)": "Elder's name (the app calls them by it)", "اسمع مرة ثانية": "Listen again", "اسمع": "Listen", "اضغط على دواء كأنك مسحت علبته": "Tap a medicine as if you scanned its box", "اقرأ الوصفة وأضفها تلقائياً": "Read the prescription and add it automatically", "اقرأ وصفتي": "Read my prescription", "الأدوية": "Medicines", "الجرعة القادمة": "Next dose", "الحساسية": "Allergies", "الدخول كضيف": "Continue as guest", "الدواء القادم": "Next medicine", "الرئيسية": "Home", "القراءة تتم داخل الجوال نفسه، وما تنرسل الوصفة لأي سيرفر. راجع الأدوية والمواعيد مع الصيدلي أو المرافق.": "Reading happens on the phone itself; the prescription is never sent to any server. Review medicines and times with the pharmacist or caregiver.", "الكاميرا غير متاحة هنا. استخدم التجربة تحت.": "Camera not available here. Use the demo below.", "المواعيد:": "Times:", "النموذج الأولي يحفظ البيانات في هذا الجوال. في النسخة الكاملة المرافق يدخلها من جواله وتظهر عند كبير السن في جواله.": "This prototype keeps data on this phone. In the full version the caregiver enters it from their phone and it appears on the elder's phone.", "امسح العلبة للتأكيد": "Scan the box to confirm", "امسح العلبة": "Scan the box", "امسح دواء ثاني": "Scan another medicine", "امسح دواء": "Scan medicine", "امسح علبة الدواء (اختياري)": "Scan the medicine box (optional)", "امسح علبة الدواء": "Scan the medicine box", "امسح مرة ثانية": "Scan again", "امسح": "Scan", "انضافت بيانات صالح التجريبية": "Demo data for Saleh added", "صالح": "Saleh", "بدون مسح": "Not scanned", "راجع الصيدلي.": "Check with the pharmacist.", "بصيرة": "Basira", "بيانات المستخدم": "User details", "تأكد من الأدوية والمواعيد مع الصيدلي أو المرافق، وعدّلها إذا تختلف عن الوصفة.": "Check the medicines and times with the pharmacist or caregiver, and edit them if they differ from the prescription.", "تاريخ الانتهاء:": "Expiry:", "التشغيلة": "Batch", "تباين عالٍ": "High contrast", "تبديل الحساب": "Switch account", "تجربة بدون كاميرا": "Demo without camera", "تحذير": "Warning", "تسجيل الدخول": "Sign in", "تطوير: لجين فرحان": "Developed by: Lujain Farhan", "تعبئة بيانات تجريبية جاهزة": "Load ready demo data", "تكبير الخط": "Larger text", "تمام": "OK", "تمت إضافة وصفتك للتذكير": "Your prescription was added to reminders", "تنبيه! هذا الدواء منتهي الصلاحية، لا تستخدمه.": "Warning! This medicine has expired. Do not use it.", "جرعتك": "Your dose", "جرّب التذكير الحين": "Try a reminder now", "جرّب بوصفة تجريبية": "Try a demo prescription", "حان وقت الدواء": "Time for your medicine", "حذف": "Delete", "حساب المرافق": "Caregiver account", "حساسية البنسلين": "Penicillin allergy", "حفظ الدواء": "Save medicine", "دواء الحين هو": "The medicine due now is", "دواء مو في قائمتي": "Medicine not on my list", "دواؤك القادم": "Your next medicine", "ذكّرني بعد 10 دقائق": "Remind me in 10 minutes", "رجّع هذي العلبة وامسح الدواء الصحيح.": "Put this box back and scan the right medicine.", "رقم جوال المرافق": "Caregiver phone number", "شوف شاشة المستخدم": "See the user screen", "ينتهي": "expires", "صوّر العلبة بكاميرا الجوال": "Photograph the box with the phone camera", "صوّر الوصفة بوضوح، والتطبيق يقرأ أسماء الأدوية والجرعات، ويضيف مواعيدها للتذكير تلقائياً.": "Take a clear photo of the prescription; the app reads the medicine names and doses and adds reminder times automatically.", "صوّر الوصفة": "Photograph prescription", "عشان لما يمسحها كبير السن، التطبيق يعرف إنها نفس الدواء.": "So when the elder scans it, the app knows it is the same medicine.", "علبة منتهية": "Expired box", "علبته مربوطة": "Box linked", "فيه تعارضات بين الأدوية المضافة. راجع الصيدلي.": "There are interactions between the added medicines. Check with the pharmacist.", "قراءة صوتية": "Voice reading", "كبير السن أو ضعيف البصر: أسمع أدويتي وأمسحها": "Elder or low vision: hear and scan my medicines", "لكبار السن وضعاف البصر والمكفوفين ومرافقيهم": "For the elderly, low-vision and blind users and their caregivers", "مثال: خالد أو نورة": "e.g. Khalid or Noura", "مساعد صوتي يقرأ لك أدويتك، ويذكّرك بمواعيدها، ويحميك من الخطأ": "A voice assistant that reads your medicines, reminds you on time, and protects you from mistakes", "مسح كل البيانات": "Clear all data", "معلومات الدواء والتحذيرات بيانات تجريبية، وتُستبدل ببيانات هيئة الغذاء والدواء ومراجعة صيدلانية.": "Drug information and warnings are demo data, to be replaced by SFDA data and pharmacist review.", "مفعّلة": "On", "مين يستخدم الجوال الحين؟": "Who is using the phone now?", "هذا الدواء مو موجود في قائمة أدويتك. لا تاخذه قبل ما تسأل المرافق أو الصيدلي.": "This medicine is not on your list. Do not take it before asking your caregiver or pharmacist.", "وجّه الكاميرا على الباركود المربع الصغير اللي على العلبة.": "Point the camera at the small square barcode on the box.", "وقت ثاني:": "Another time:", "وقته الحين": "Due now", "يحذّرك من الخطر": "Warns you of danger", "يذكّرك بالموعد": "Reminds you on time", "يقرأ العلبة": "Reads the box", "١. ابحث عن الدواء": "1. Find the medicine", "٢. الجرعة": "2. Dose", "٣. المواعيد": "3. Times", "٤.": "4.", "→ رجوع": "← Back", "رجوع": "Back", "⚠ انتبه — مو دواء الحين": "⚠ Careful: not the medicine due now", "⚠ دواء غير معروف": "⚠ Unknown medicine", "⚠ دواء منتهي": "⚠ Expired medicine", "✓ هذا دواؤك": "✓ This is your medicine", "انتبه": "Careful", "أهلاً، أنا بصيرة، مساعدك للأدوية. اختر: أنا المستخدم، أو أنا المرافق.": "Hello, I am Basira, your medicine assistant. Choose: I am the user, or I am the caregiver.", "امسح علبة الدواء عشان أتأكد إنه الصحيح.": "Scan the medicine box so I can check it is the right one.", "بذكّرك بعد عشر دقايق": "I will remind you in ten minutes", "تم تسجيل الجرعة، الله يعطيك العافية.": "Dose recorded. Wishing you good health.", "جاري الاتصال بالمرافق": "Calling the caregiver", "ما فيه رقم مرافق مضاف.": "No caregiver number added.", "جاري قراءة الوصفة، لحظات.": "Reading the prescription, one moment.", "صوّر وصفتك، وأنا أضيف أدويتها ومواعيدها.": "Photograph your prescription and I will add its medicines and times.", "ما فيه أدوية اليوم.": "No medicines today.", "ما قدرت أقرأ الباركود. قرّب الكاميرا من المربع الصغير وصوّر مرة ثانية.": "I could not read the barcode. Move the camera closer to the small square and try again.", "ما قدرت أقرأ الوصفة. صوّرها في مكان فيه إضاءة، أو جرّب الوصفة التجريبية.": "I could not read the prescription. Photograph it in good light, or try the demo prescription.", "ما لقيت أدوية أعرفها في الوصفة. اطلب من المرافق يضيفها يدوياً.": "I did not find known medicines in the prescription. Ask your caregiver to add them manually.", "وجّه الكاميرا على علبة الدواء.": "Point the camera at the medicine box.", "ما فيه أدوية مضافة. اطلب من مرافقك يضيف أدويتك.": "No medicines added. Ask your caregiver to add your medicines.", "انتبه! هذا مو دواء الحين.": "Careful! This is not the medicine due now.", "باقي على جرعتك الجاية نص ساعة.": "Half an hour left until your next dose.", "أضف دواء أول": "Add a medicine first", "اضغط مرة ثانية للتأكيد": "Tap again to confirm", "التسجيل متاح في النسخة الكاملة. جرّب الدخول كضيف.": "Sign-up is in the full version. Try continuing as guest.", "القارئ غير متاح": "Scanner not available", "المرافق يضيف رقمه من حسابه": "The caregiver adds their number from their account", "انحفظ الدواء": "Medicine saved", "انربطت العلبة": "Box linked", "جاري قراءة الباركود...": "Reading barcode...", "سُجّل ✓": "Recorded ✓", "ما قدرت أقرأ الباركود، صوّر أقرب": "Could not read the barcode, get closer", "ما قدرت أقرأ الوصفة": "Could not read the prescription", "ما لقيت أدوية معروفة في الصورة": "No known medicines found in the photo", "أدوية": "medicines", "دواء واحد": "one medicine", "دوائين": "two medicines"}, I18R=[["^صالح · ينتهي","Valid · expires"],["^هذا (.+?)، (.+?)\\. جرعتك (.+?)\\. الجرعة القادمة (.+?)\\. ", "This is $1, $2. Your dose: $3. Next dose: $4. "], ["تحذير: (.+?) راجع الصيدلي قبل ما تاخذه\\.", "Warning: $1 Check with the pharmacist before taking it."], ["دواء الحين هو (.+?)، (.+?)\\. رجّع هذي العلبة وامسح (.+?)\\.", "The medicine due now is $1, $2. Put this box back and scan $3."], ["تمت إضافة وصفتك للتذكير\\. أضفت (.+?)\\. أول جرعة (.+?) (بعد .+|الحين)\\.", "Your prescription was added to reminders. I added $1. First dose: $2 $3."], ["أول جرعة: (.+?) (بعد .+|الحين)$", "First dose: $1 $2"], ["حان وقت الدواء\\. ", "Time for your medicine. "], ["\\. دواؤك القادم (.+?)، (.+?)، (.+?)، الساعة (.+?)\\.$", ". Your next medicine is $1, $2, $3, at $4."], ["^أدويتك اليوم: ", "Your medicines today: "], [" الساعة ", " at "], ["^الساعة ", "at "], ["، أخذته", ", taken"], ["^باقي (.+?) على ", "$1 left until "], [" يا ", ", "], ["^الأدوية \\((\\d+)\\)$", "Medicines ($1)"], ["^(\\d+) أدوية$", "$1 medicines"], ["^(\\d+) د$", "$1 min"]].map(([a,b])=>[new RegExp(a,'g'),b]);
+const I18K=Object.keys(I18N).sort((a,b)=>b.length-a.length);
+const FEM=[['لا تاخذه','لا تاخذينه'],['لا تستخدمه','لا تستخدمينه'],['لا توقفه','لا توقفينه'],['لا تزيد','لا تزيدين'],['ما تقوم','ما تقومين'],['تسأل ','تسألين '],['قل للطبيب','قولي للطبيب'],['حتى لو تحسنت','حتى لو تحسنتي'],['أنا المستخدم','أنا المستخدمة'],
+ ['خذه','خذيه'],['انتبه','انتبهي'],['امسح','امسحي'],['رجّع','رجّعي'],['وجّه','وجّهي'],['صوّر','صوّري'],['اطلب','اطلبي'],['كمّل','كمّلي'],['التزم','التزمي'],['اسمع','اسمعي'],['جرّب','جرّبي'],['اتصل','اتصلي'],['أضف ','أضيفي '],['اضغط','اضغطي'],['ابحث','ابحثي']];
+function femify(t){ if(S.patient.gender!=='f'||S.role==='care'&&view!=='user'&&view!=='today'&&view!=='scan'&&view!=='result') return t; let s=t; FEM.forEach(([a,b])=>{ s=s.replace(new RegExp('(^|[\\s،.!:(✓→])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[\\s،.!:)])','g'),'$1'+b); }); return s; }
+function T(t){ if(t==null) return t; let s=String(t); if(!/[؀-ۿ]/.test(s)) return s; const k=s.trim(); if(I18N[k]) return s.replace(k,I18N[k]);
+  I18R.forEach(([re,b])=>{ s=s.replace(re,b); });
+  for(const a of I18K){ if(s.indexOf(a)>-1) s=s.split(a).join(I18N[a]); }
+  s=s.replace(/،/g,',').replace(/؟/g,'?').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/بعد (\d+) ساعات/g,'in $1 hours').replace(/بعد ساعتين/g,'in 2 hours').replace(/بعد ساعة/g,'in 1 hour').replace(/بعد (\d+) دقيقة/g,'in $1 minutes').replace(/بعد دقيقتين/g,'in 2 minutes').replace(/بعد دقيقة/g,'in 1 minute').replace(/ و(\d+) دقيقة/g,' and $1 minutes').replace(/ ودقيقة/g,' and 1 minute').replace(/ ودقيقتين/g,' and 2 minutes').replace(/الحين/g,'now').replace(/العمر:/g,'Age:').replace(/فصيلة الدم:/g,'Blood type:').replace(/^ذكر$/,'Male').replace(/^أنثى$/,'Female').replace(/^الجنس$/,'Gender').replace(/^العمر$/,'Age').replace(/^فصيلة الدم$/,'Blood type').replace(/^ضيف$/,'Guest').replace(/^أنا المستخدمة$/,'I am the user').replace(/مقفلة/,'Off');
+  return s; }
+const isEN=()=>S.settings.lang==='en';
+function trStr(t){ return isEN()?T(t):femify(t); }
+function trNode(root){ if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; const list=[]; while(n=w.nextNode()){ if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('script,style')) continue; if(/[؀-ۿ]/.test(n.nodeValue)) list.push(n); }
+  list.forEach(n=>{ const v=trStr(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; });
+  if(root.querySelectorAll) root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{ const v=e.getAttribute(a); if(v&&/[؀-ۿ]/.test(v)){ const x=trStr(v); if(x!==v) e.setAttribute(a,x); } })); }
+function applyLang(){ const en=isEN(); document.documentElement.lang=en?'en':'ar'; document.documentElement.dir=en?'ltr':'rtl'; document.title=en?'Basira — Voice medicine assistant':'بصيرة — مساعدك الصوتي للأدوية'; }
+let _trBusy=false; const _mo=new MutationObserver(ms=>{ if(_trBusy) return; if(!isEN()&&S.patient.gender!=='f') return; _trBusy=true; try{ ms.forEach(m=>{ if(m.type==='characterData') trNode(m.target.parentNode); else m.addedNodes.forEach(x=>{ if(x.nodeType===3) trNode(x.parentNode); else trNode(x); }); }); }finally{ _trBusy=false; } });
+try{ _mo.observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
 
 /* ===== حساب المواعيد ===== */
 function upcoming(){
@@ -250,10 +281,14 @@ function checksFor(m){
 
 /* ===== العرض ===== */
 function header(title){
-  return `<header><div class="logo"><i>${ICON.eye}</i>بصيرة</div><div class="sp"></div>
-  ${view!=='welcome'&&view!=='roles'?`<button class="hbtn" onclick="toggleBig()" aria-label="تكبير الخط">أ+</button><button class="hbtn" onclick="toggleContrast()" aria-label="تباين عالٍ">◐</button><button class="hbtn" onclick="go('roles')" aria-label="تبديل الحساب">⇄</button>`:''}</header>`;
+  return `<header>${HIST.length?`<button class="hbtn back" onclick="back()" aria-label="رجوع">${ICON.back}</button>`:''}<div class="logo"><i>${ICON.eye}</i>بصيرة</div><div class="sp"></div>
+  <button class="hbtn" onclick="toggleLang()" aria-label="Language" style="font-size:15px">${S.settings.lang==='en'?'ع':'EN'}</button>
+  ${view!=='welcome'&&view!=='roles'?`<button class="hbtn" onclick="toggleBig()" aria-label="تكبير الخط">أ+</button><button class="hbtn" onclick="toggleContrast()" aria-label="تباين عالٍ"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="hbtn" onclick="go('roles')" aria-label="تبديل الحساب">⇄</button>`:''}</header>`;
 }
-function go(v){ stopScan(); view=v; render(); window.scrollTo(0,0); }
+const HIST=[];
+function go(v,noHist){ stopScan(); if(!noHist&&v!==view){ if(v==='welcome'||(v==='user'&&S.role==='user')||(v==='care'&&S.role==='care')) HIST.length=0; else HIST.push(view); if(HIST.length>20) HIST.shift(); } view=v; render(); window.scrollTo(0,0); }
+function back(){ const v=HIST.pop()||(S.role==='care'?'care':S.role==='user'?'user':'welcome'); go(v,true); }
+function toggleLang(){ S.settings.lang=S.settings.lang==='en'?'ar':'en'; save(); applyLang(); render(); }
 function toggleBig(){ document.body.classList.toggle('big'); }
 function toggleContrast(){ document.body.classList.toggle('contrast'); }
 
@@ -288,6 +323,7 @@ function speakHome(){
 function vUser(){
   const up=upcoming(), n=up[0];
   return `<div class="wrap">${header()}<main class="stack">
+   ${patientBar()}
    <h1>${greeting()}${S.patient.name?' يا '+esc(S.patient.name):''}</h1>
    ${n?`<div class="next" onclick="speakHome()"><div class="t">دواؤك القادم</div><div class="n">${esc(drug(n.m.drugId).trade)}</div>
      <div class="w">${esc(n.m.dose)} · ${inText(minsUntil(n.at))}</div><div class="small" style="color:inherit">الساعة ${fmtTime(n.t)}</div>
@@ -300,6 +336,16 @@ function vUser(){
    <div class="row between"><span class="small">قراءة صوتية</span><button class="chip ${S.settings.voice?'on':''}" onclick="S.settings.voice=!S.settings.voice;save();render()">${S.settings.voice?'مفعّلة':'مقفلة'}</button></div>
   </main>${tabbar('user')}</div>`;
 }
+function nowStr(){ const d=new Date(), en=S.settings.lang==='en';
+  let day=''; try{ day=d.toLocaleDateString(en?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ day=d.toDateString(); }
+  let hij=''; try{ hij=d.toLocaleDateString(en?'en-u-ca-islamic-umalqura':'ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}); }catch(e){}
+  return {day,hij,time:fmtTime(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))}; }
+function patientBar(){ const p=S.patient, t=nowStr(); const f=p.gender==='f';
+  return `<div class="pbar"><div class="pb-top"><div><div class="pb-time" id="clk">${t.time}</div><div class="pb-date" id="clkd">${esc(t.day)}${t.hij?' · '+esc(t.hij):''}</div></div>
+   <div class="pb-av">${f?'👵':'👴'}</div></div>
+   <div class="pb-name">${esc(p.name||'ضيف')}</div>
+   <div class="pb-tags">${p.age?`<span>العمر: <b>${esc(p.age)}</b></span>`:''}${p.blood?`<span>فصيلة الدم: <b><bdi dir="ltr">${esc(p.blood)}</bdi></b></span>`:''}<span>${f?'أنثى':'ذكر'}</span>${p.allergies.includes('penicillin')?'<span class="al">حساسية البنسلين</span>':''}</div></div>`; }
+setInterval(()=>{ const e=document.getElementById('clk'); if(e){ const t=nowStr(); e.textContent=t.time; const d=document.getElementById('clkd'); if(d) d.textContent=t.day+(t.hij?' · '+t.hij:''); if(S.settings.lang==='en') trNode(document.querySelector('.pbar')); } },20000);
 function tabbar(on){ if(S.role!=='user') return ''; return `<nav class="tabbar"><button class="${on==='user'?'on':''}" onclick="go('user');speakHome()">${ICON.home}الرئيسية</button><button class="${on==='scan'?'on':''}" onclick="go('scan');speak('وجّه الكاميرا على علبة الدواء.')">${ICON.scan}امسح</button><button class="${on==='today'?'on':''}" onclick="go('today');speakToday()">${ICON.list}أدويتي</button></nav>`; }
 function speakToday(){
   const k=new Date().toDateString(); const items=[];
@@ -365,7 +411,7 @@ function vResult(){
     setTimeout(()=>speak(t),200);
     return `<div class="wrap">${header()}<main class="stack">
      <div class="res bad"><div class="big">${expired?'⚠ دواء منتهي':'⚠ دواء غير معروف'}</div><p style="margin-top:8px;font-size:calc(18px * var(--fs))">${t}</p>
-     ${g.exp?`<div class="small" style="margin-top:6px;color:inherit">تاريخ الانتهاء: ${g.exp.toLocaleDateString('ar-SA')}${g.batch?' · التشغيلة '+esc(g.batch):''}</div>`:''}
+     ${g.exp?`<div class="small" style="margin-top:6px;color:inherit">تاريخ الانتهاء: ${g.exp.toLocaleDateString(isEN()?'en-GB':'ar-SA')}${g.batch?' · التشغيلة '+esc(g.batch):''}</div>`:''}
      <button class="say" onclick="speak(${JSON.stringify(t).replace(/"/g,'&quot;')},true)">${ICON.spk} اسمع</button></div>
      <button class="btn amber" onclick="go('scan')">امسح مرة ثانية</button><button class="btn ghost" onclick="go('user')">الرئيسية</button></main></div>`;
   }
@@ -391,7 +437,7 @@ function vResult(){
    </div>
    ${wrongNow?`<div class="alert r"><span>${ICON.warn}</span><span><b>دواء الحين هو ${esc(drug(dueNow.m.drugId).trade)} (${esc(dueNow.m.dose)}).</b> رجّع هذي العلبة وامسح الدواء الصحيح.</span></div>`:''}
    ${warns.map(w=>`<div class="alert ${w.lvl==='high'?'r':w.lvl==='mid'?'a':'g'}"><span>${ICON.warn}</span><span>${esc(w.msg)} راجع الصيدلي.</span></div>`).join('')}
-   ${g.exp?`<div class="alert ${expired?'r':soon?'a':'g'}"><span>${ICON.cal}</span><span>${expired?'منتهي':soon?'ينتهي قريب':'صالح'} · ينتهي ${g.exp.toLocaleDateString('ar-SA')}${g.batch?' · التشغيلة '+esc(g.batch):''}</span></div>`:''}
+   ${g.exp?`<div class="alert ${expired?'r':soon?'a':'g'}"><span>${ICON.cal}</span><span>${expired?'منتهي':soon?'ينتهي قريب':'صالح'} · ينتهي ${g.exp.toLocaleDateString(isEN()?'en-GB':'ar-SA')}${g.batch?' · التشغيلة '+esc(g.batch):''}</span></div>`:''}
    <div class="alert g"><span>${ICON.bulb}</span><span>${esc(d.tip)}</span></div>
    ${n&&minsUntil(n.at)<=30&&!expired?`<button class="btn teal huge" onclick="markTaken('${n.key}','${esc(d.trade)}');go('user')">أخذته الحين ✓</button>`:''}
    <button class="btn ghost" onclick="go('scan')">امسح دواء ثاني</button>
@@ -405,8 +451,11 @@ function vCare(){
    <h1>حساب المرافق</h1>
    <div class="card stack">
      <h2 style="margin:0">بيانات المستخدم</h2>
-     <div><label class="f" for="pn">اسم كبير السن (يناديه التطبيق به)</label><input class="in" id="pn" value="${esc(S.patient.name)}" placeholder="مثال: أبو صالح" onchange="S.patient.name=this.value.trim();save()"></div>
+     <div><label class="f" for="pn">اسم كبير السن (يناديه التطبيق به)</label><input class="in" id="pn" value="${esc(S.patient.name)}" placeholder="مثال: خالد أو نورة" onchange="S.patient.name=this.value.trim();save()"></div>
      <div><label class="f" for="pp">رقم جوال المرافق</label><input class="in" id="pp" inputmode="tel" value="${esc(S.patient.phone)}" placeholder="05xxxxxxxx" onchange="S.patient.phone=this.value.trim();save()"></div>
+     <div><span class="f" style="display:block;font-weight:600;margin-bottom:4px">الجنس</span><div class="chips"><button class="chip ${S.patient.gender!=='f'?'on':''}" onclick="S.patient.gender='m';save();render()">ذكر</button><button class="chip ${S.patient.gender==='f'?'on':''}" onclick="S.patient.gender='f';save();render()">أنثى</button></div></div>
+     <div class="grid2"><div><label class="f" for="pa">العمر</label><input class="in" id="pa" inputmode="numeric" value="${esc(S.patient.age||'')}" placeholder="70" onchange="S.patient.age=this.value.trim();save()"></div>
+     <div><label class="f" for="pbt">فصيلة الدم</label><select class="in" id="pbt" onchange="S.patient.blood=this.value;save()"><option value="">—</option>${['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(b=>`<option ${S.patient.blood===b?'selected':''}>${b}</option>`).join('')}</select></div></div>
      <div><span class="f" style="display:block;font-weight:600;margin-bottom:4px">الحساسية</span><div class="chips"><button class="chip ${S.patient.allergies.includes('penicillin')?'on':''}" onclick="toggleAllergy('penicillin')">حساسية البنسلين</button></div></div>
    </div>
    <div class="card"><div class="row between"><h2 style="margin:0">الأدوية (${S.meds.length})</h2><button class="btn sm amber" onclick="openAdd()">+ إضافة دواء</button></div>
@@ -454,7 +503,7 @@ function vAdd(){
    <div class="card stack">
      <label class="f">٤. امسح علبة الدواء (اختياري)</label>
      <div class="small">عشان لما يمسحها كبير السن، التطبيق يعرف إنها نفس الدواء.</div>
-     ${draft.code?`<div class="alert g"><span>${ICON.check}</span><span>انربطت العلبة${parseGS1(draft.code).exp?' · تنتهي '+parseGS1(draft.code).exp.toLocaleDateString('ar-SA'):''}</span></div>`:`<button class="btn ghost" onclick="pendingLink=true;go('scan')">${ICON.scan.replace('<svg','<svg width="22" height="22"')} امسح العلبة</button>`}
+     ${draft.code?`<div class="alert g"><span>${ICON.check}</span><span>انربطت العلبة${parseGS1(draft.code).exp?' · تنتهي '+parseGS1(draft.code).exp.toLocaleDateString(isEN()?'en-GB':'ar-SA'):''}</span></div>`:`<button class="btn ghost" onclick="pendingLink=true;go('scan')">${ICON.scan.replace('<svg','<svg width="22" height="22"')} امسح العلبة</button>`}
    </div>
    <button class="btn amber" onclick="saveMed()" ${sel&&draft.times.length?'':'disabled style="opacity:.5"'}>حفظ الدواء</button>
   </main></div>`;
@@ -466,14 +515,14 @@ function saveMed(){ if(!draft.drugId||!draft.times.length) return; S.meds.push({
 
 function loadDemo(){
   const t=new Date(); t.setMinutes(t.getMinutes()+1); const soon=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
-  S.patient={name:'العم صالح', allergies:['penicillin'], phone:''};
+  S.patient={name:'صالح', allergies:['penicillin'], phone:'', gender:'m', age:'72', blood:'O+'};
   S.meds=[
    {id:'m1', drugId:'glu', dose:'حبة وحدة', times:['08:00','20:00'], code:'0106281111111111172812311025A01'},
    {id:'m2', drugId:'con', dose:'حبة وحدة', times:['08:00'], code:null},
    {id:'m3', drugId:'asp', dose:'حبة وحدة', times:[soon], code:null},
    {id:'m4', drugId:'bru', dose:'حبة وحدة', times:['14:00'], code:null}
   ];
-  S.taken={}; save(); toast('انضافت بيانات العم صالح التجريبية'); render();
+  S.taken={}; save(); toast('انضافت بيانات صالح التجريبية'); render();
 }
 
 /* ===== اقرأ وصفتي ===== */
@@ -586,7 +635,7 @@ setInterval(()=>{ if(view==='user') render(); }, 60000);
 /* ===== التشغيل ===== */
 function render(){
   const v={welcome:vWelcome, roles:vRoles, user:vUser, today:vToday, scan:vScan, result:vResult, care:vCare, add:vAdd, rx:vRx, rxdone:vRxDone}[view]||vWelcome;
-  $('#app').innerHTML=v();
+  applyLang(); _trBusy=true; $('#app').innerHTML=v(); _trBusy=false; if(isEN()||S.patient.gender==='f') trNode($('#app'));
   if(view==='scan') setTimeout(startScan,150);
   drawSticker();
 }
