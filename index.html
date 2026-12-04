@@ -114,6 +114,7 @@ body.contrast .demo{background:#222;color:#ddd}
 .pb-name{font-size:calc(22px * var(--fs));font-weight:700;margin-top:10px}.pb-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pb-tags span{background:rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;font-size:calc(13px * var(--fs))}.pb-tags b{color:#e3b448}.pb-tags .al{background:rgba(194,63,40,.35)}
 .hbtn.back{background:rgba(227,180,72,.2)}html[dir=ltr] .bk{transform:rotate(180deg);transform-origin:12px 12px}
 html[dir=ltr] .role,html[dir=ltr] body{text-align:left}html[dir=ltr] .role{text-align:center}
+.pbar{text-align:center}.pb-top{justify-content:center!important}.pb-tags{justify-content:center}header{position:sticky}header .logo{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;font-size:20px}header .logo i{width:32px;height:32px}header .hbtn{min-width:36px;height:38px;padding:0 6px}
 .foot{text-align:center;font-size:12px;color:var(--mute);padding:12px}
 </style>
 </head>
@@ -281,8 +282,7 @@ function checksFor(m){
 
 /* ===== العرض ===== */
 function header(title){
-  return `<header>${HIST.length?`<button class="hbtn back" onclick="back()" aria-label="رجوع">${ICON.back}</button>`:''}<div class="logo"><i>${ICON.eye}</i>بصيرة</div><div class="sp"></div>
-  <button class="hbtn" onclick="toggleLang()" aria-label="Language" style="font-size:15px">${S.settings.lang==='en'?'ع':'EN'}</button>
+  return `<header>${HIST.length?`<button class="hbtn back" onclick="back()" aria-label="رجوع">${ICON.back}</button>`:''}<button class="hbtn" onclick="toggleLang()" aria-label="Language" style="font-size:15px">${S.settings.lang==='en'?'ع':'EN'}</button><div class="logo"><i>${ICON.eye}</i>بصيرة</div><div class="sp"></div>
   ${view!=='welcome'&&view!=='roles'?`<button class="hbtn" onclick="toggleBig()" aria-label="تكبير الخط">أ+</button><button class="hbtn" onclick="toggleContrast()" aria-label="تباين عالٍ"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="hbtn" onclick="go('roles')" aria-label="تبديل الحساب">⇄</button>`:''}</header>`;
 }
 const HIST=[];
@@ -324,7 +324,7 @@ function vUser(){
   const up=upcoming(), n=up[0];
   return `<div class="wrap">${header()}<main class="stack">
    ${patientBar()}
-   <h1>${greeting()}${S.patient.name?' يا '+esc(S.patient.name):''}</h1>
+   <h1 style="text-align:center">${greeting()}${S.patient.name?' يا '+esc(S.patient.name):''}</h1>
    ${n?`<div class="next" onclick="speakHome()"><div class="t">دواؤك القادم</div><div class="n">${esc(drug(n.m.drugId).trade)}</div>
      <div class="w">${esc(n.m.dose)} · ${inText(minsUntil(n.at))}</div><div class="small" style="color:inherit">الساعة ${fmtTime(n.t)}</div>
      <button class="say" onclick="event.stopPropagation();speakHome()">${ICON.spk} اسمع</button></div>`
@@ -342,7 +342,7 @@ function nowStr(){ const d=new Date(), en=S.settings.lang==='en';
   return {day,hij,time:fmtTime(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))}; }
 function patientBar(){ const p=S.patient, t=nowStr(); const f=p.gender==='f';
   return `<div class="pbar"><div class="pb-top"><div><div class="pb-time" id="clk">${t.time}</div><div class="pb-date" id="clkd">${esc(t.day)}${t.hij?' · '+esc(t.hij):''}</div></div>
-   <div class="pb-av">${f?'👵':'👴'}</div></div>
+</div>
    <div class="pb-name">${esc(p.name||'ضيف')}</div>
    <div class="pb-tags">${p.age?`<span>العمر: <b>${esc(p.age)}</b></span>`:''}${p.blood?`<span>فصيلة الدم: <b><bdi dir="ltr">${esc(p.blood)}</bdi></b></span>`:''}<span>${f?'أنثى':'ذكر'}</span>${p.allergies.includes('penicillin')?'<span class="al">حساسية البنسلين</span>':''}</div></div>`; }
 setInterval(()=>{ const e=document.getElementById('clk'); if(e){ const t=nowStr(); e.textContent=t.time; const d=document.getElementById('clkd'); if(d) d.textContent=t.day+(t.hij?' · '+t.hij:''); if(S.settings.lang==='en') trNode(document.querySelector('.pbar')); } },20000);
