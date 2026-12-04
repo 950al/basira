@@ -59,7 +59,7 @@ body.contrast .tabbar{background:#111}
 .hero .eye{width:92px;height:92px;border-radius:50%;background:var(--amber);display:grid;place-items:center;margin:0 auto 12px;animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(242,169,59,.18)}}
 .hero p{color:#c9d0e6}
-.role{display:flex;align-items:center;gap:14px;text-align:right;width:100%;min-height:92px}
+.role{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;width:100%;min-height:150px;background:linear-gradient(160deg,#1b2856,#2b3d82)!important;color:#e9ecf7;border:1px solid rgba(212,168,67,.35)!important}.role b{color:#e3b448;letter-spacing:.2px}.role .small{color:#c9cfe6!important}.role .ic{box-shadow:0 0 0 4px rgba(227,180,72,.18)}
 .role .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;flex-shrink:0}
 .next{background:linear-gradient(135deg,#fff3dd,#ffe7bd);border:2px solid var(--amber);border-radius:26px;padding:20px;box-shadow:0 10px 28px rgba(244,171,60,.25);cursor:pointer}
 .next .t{font-size:calc(14px * var(--fs));font-weight:700;color:#8a5a06}
@@ -169,7 +169,7 @@ const ICON = {
  bell:'<svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#1b2856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
  camera:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
- eye:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d2b5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ eye:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d2b5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="8" width="13" height="8" rx="4"/><path d="M8 8v8"/><path d="M17.6 9.6a3.4 3.4 0 0 1 0 4.8"/><path d="M20.2 7a7 7 0 0 1 0 10"/></svg>',
  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>',
  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -260,7 +260,7 @@ function toggleContrast(){ document.body.classList.toggle('contrast'); }
 function vWelcome(){
   return `<div class="wrap">${header()}<main class="stack">
    <div class="hero"><div class="eye">${ICON.eye.replace('width="30" height="30"','width="52" height="52"')}</div>
-    <h1 style="font-size:calc(34px * var(--fs))">بصيرة</h1><div class="waves" aria-hidden="true" style="height:28px;display:flex;align-items:center;justify-content:center;margin:6px 0"><span></span><span></span><span></span><span></span><span></span></div><p style="font-size:calc(17px * var(--fs))">مساعد صوتي يقرأ لك أدويتك، ويذكّرك بمواعيدها، ويحميك من الخطأ</p></div>
+    <h1 style="font-size:calc(34px * var(--fs));color:#e3b448">بصيرة</h1><div class="waves" aria-hidden="true" style="height:28px;display:flex;align-items:center;justify-content:center;margin:6px 0"><span></span><span></span><span></span><span></span><span></span></div><p style="font-size:calc(17px * var(--fs))">مساعد صوتي يقرأ لك أدويتك، ويذكّرك بمواعيدها، ويحميك من الخطأ</p></div>
    <div class="feat"><div>${ICON.scan}يقرأ العلبة</div><div>${ICON.bell.replace('width="80" height="80"','').replace('stroke="#1b2856"','stroke="currentColor"')}يذكّرك بالموعد</div><div>${ICON.warn.replace('class="ic-sm"','')}يحذّرك من الخطر</div></div>
    <button class="btn amber huge" onclick="go('roles');speak('أهلاً، أنا بصيرة، مساعدك للأدوية. اختر: أنا المستخدم، أو أنا المرافق.')">الدخول كضيف</button>
    <button class="btn ghost" onclick="toast('التسجيل متاح في النسخة الكاملة. جرّب الدخول كضيف.')">تسجيل الدخول</button>
